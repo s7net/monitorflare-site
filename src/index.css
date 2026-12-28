@@ -26,7 +26,7 @@ h3{font-size:19px}
 .hero{padding:88px 0 0}
 .hero .top{display:grid;gap:24px;max-width:780px}
 .hero .top p{font-size:19px;max-width:600px}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:center}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) min(440px,42%);gap:40px;align-items:center}
 .week{direction:ltr;display:grid;gap:6px}
 .week p{direction:rtl;display:flex;justify-content:space-between;gap:16px;margin-bottom:12px;font-size:16px}.week p span{color:var(--soft)}.week b{font-weight:500}
 .day{display:grid;grid-template-columns:72px repeat(12,minmax(0,1fr));gap:6px;align-items:center}
@@ -96,7 +96,7 @@ details p{color:var(--soft);padding-bottom:22px;max-width:680px}
 footer{margin-top:112px;border-top:1px solid var(--line);padding:32px 0;color:var(--soft);font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:12px 28px}
 footer a:hover{color:var(--text)}footer span{margin-inline-end:auto}
-@media(max-width:1020px){.intro{grid-template-columns:minmax(0,1fr)}.week{display:none}}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.week{display:none}}
 @media(max-width:860px){
  .vote,.ask,.tour,.rows>div{grid-template-columns:minmax(0,1fr)}.vote{gap:32px}.srv{padding:32px 22px}
  .picks{display:flex;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.tour{gap:20px}
