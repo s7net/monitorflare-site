@@ -1,14 +1,23 @@
 import { useEffect, useState } from 'react';
 
 const BARS = 72;
-const SLOW = [33, 48, 49];
+const fa = (n: number) => n.toLocaleString('fa-IR');
+
+/** Sample services: where in the last 24 hours each was slow or down, and its answer time. */
+const SERVICES: { name: string; slow: number[]; down?: number[]; ms: number }[] = [
+  { name: 'Website', slow: [48], ms: 118 },
+  { name: 'Payments API', slow: [33, 49], down: [48], ms: 204 },
+  { name: 'Database', slow: [], ms: 12 },
+  { name: 'Mail server', slow: [20], ms: 86 },
+];
+const CUT = 1;
 
 /** What each step of the sample outage shows, and how long it stays before the next one. */
 const STEPS = {
   up: { state: 'up', title: 'همه سرویس‌ها فعال‌اند', note: 'هر دقیقه یک چک', bar: '', next: null },
-  check: { state: 'check', title: 'API پرداخت جواب نداد', note: 'برای اطمینان دوباره چک می‌شود', bar: 'y', next: ['down', 2200] },
-  down: { state: 'down', title: 'API پرداخت قطع است', note: 'قطعی تأیید شد و هشدار رفت', bar: 'r', next: ['back', 4100] },
-  back: { state: 'up', title: 'همه سرویس‌ها فعال‌اند', note: 'API پرداخت برگشت', bar: 'y', next: null },
+  check: { state: 'check', title: 'یک سرویس جواب نداد', note: 'پیش از هشدار، دوباره چک می‌شود', bar: 'y', next: ['down', 2200] },
+  down: { state: 'down', title: 'یک سرویس قطع است', note: 'قطعی تأیید شد و هشدار رفت', bar: 'r', next: ['back', 4100] },
+  back: { state: 'up', title: 'همه سرویس‌ها فعال‌اند', note: 'سرویس برگشت و خبرش هم رفت', bar: 'y', next: null },
 } as const;
 
 export function Demo() {
@@ -21,30 +30,26 @@ export function Demo() {
     return () => clearTimeout(timer);
   }, [next]);
 
-  const alerted = step === 'down' || step === 'back';
   return (
-    <div className="demo" data-s={state}>
-      <div className="card wall">
-        <div className="head">
-          <div className="state"><span className="dot" /><div role="status"><b>{title}</b><small>{note}</small></div></div>
-          <div className="pct"><b>{alerted ? '۹۹٫۵۸٪' : '۹۹٫۷۱٪'}</b><small>آپتایم ۲۴ ساعت</small></div>
-        </div>
-        <div>
-          <div className="bars" aria-hidden="true">
-            {Array.from({ length: BARS }, (_, i) => <i key={i} className={i === BARS - 1 ? bar : SLOW.includes(i) ? 'y' : ''} />)}
-          </div>
-          <div className="ends"><span>اکنون</span><span>۲۴ ساعت پیش</span></div>
-        </div>
-        <div className="foot">
-          <p>این نمونه است. یک سرویس را قطع کنید و ببینید چه اتفاقی می‌افتد.</p>
-          <button className="b s" type="button" disabled={next !== null} onClick={() => setStep('check')}>{step === 'back' ? 'دوباره امتحان کنید' : 'قطع کردن سرویس'}</button>
-        </div>
+    <div className="demo card" data-s={state}>
+      <div className="head">
+        <div className="state"><span className="dot" /><div role="status"><b>{title}</b><small>{note}</small></div></div>
+        <button className="b s" type="button" disabled={next !== null} onClick={() => setStep('check')}>{step === 'back' ? 'دوباره امتحان کنید' : 'یک سرویس را قطع کنید'}</button>
       </div>
-      <div className="card chat">
-        <p>تلگرام شما</p>
-        <div className={`msg ${alerted ? 'on' : ''}`}><b>🔴 API پرداخت قطع شد</b><dl><dt>کد وضعیت</dt><dd>503</dd><dt>زمان پاسخ</dt><dd>842 ms</dd></dl></div>
-        <div className={`msg ${step === 'back' ? 'on' : ''}`}><q>API پرداخت قطع شد</q><b>🟢 API پرداخت دوباره در دسترس است</b></div>
-      </div>
+      <ul className="services">
+        {SERVICES.map((s, row) => {
+          const now = row === CUT ? bar : '';
+          return (
+            <li key={s.name}>
+              <div className="name" dir="ltr"><span className={`dot ${now}`} /><b>{s.name}</b><small dir="rtl">{now === 'r' ? 'قطع' : `${fa(s.ms)} میلی‌ثانیه`}</small></div>
+              <div className="bars" aria-hidden="true">
+                {Array.from({ length: BARS }, (_, i) => <i key={i} className={i === BARS - 1 ? now : s.down?.includes(i) ? 'r' : s.slow.includes(i) ? 'y' : ''} />)}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="ends"><span dir="rtl">۲۴ ساعت پیش</span><span>اکنون</span></div>
     </div>
   );
 }
