@@ -1,5 +1,6 @@
 import { Demo } from './Demo';
 import { Tour } from './Tour';
+import { WeekMap } from './WeekMap';
 
 const INSTALLER = 'https://installer.monitorflare.ir';
 const REPO = 'https://github.com/s7net/MonitorFlare';
@@ -64,10 +65,13 @@ export function App() {
 
       <main id="top">
         <div className="hero w">
+          <div className="intro">
           <div className="top">
             <h1>قبل از کاربرها بفهمید چه چیزی قطع شده</h1>
             <p className="soft">مانیتورفلر سرویس‌هایتان را تا هر یک دقیقه چک می‌کند، قطعی را خبر می‌دهد و برای کاربرها یک صفحه‌ی وضعیت فارسی می‌سازد. همه‌اش روی حساب کلادفلر خودتان.</p>
             <div className="acts"><a className="b p" href={INSTALLER}>شروع نصب</a><a className="b" href="#tour">دیدن برنامه</a></div>
+          </div>
+          <WeekMap />
           </div>
           <Demo />
           <dl className="facts">{FACTS.map(([n, text]) => <div key={n}><dt>{n}</dt><dd>{text}</dd></div>)}</dl>
