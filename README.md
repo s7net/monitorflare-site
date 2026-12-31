@@ -2,7 +2,7 @@
 
 # سایت مانیتورفلر
 
-کد [monitorflare.ir](https://monitorflare.ir). خود برنامه [اینجاست](https://github.com/s7net/MonitorFlare).
+کد سایت معرفی [مانیتورفلر](https://github.com/s7net/MonitorFlare)، با React و Vite. نسخه‌ی آنلاینش [اینجاست](https://monitorflare-site.pages.dev).
 
 <div dir="ltr">
 
